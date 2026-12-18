@@ -119,7 +119,26 @@ def run_baseline(config, method, folder):
         write_json(folder / "progress.json", {"stage": "test", "device": device if neural else "cpu"})
         seed_everything(config["seed"] + 200000)
         forecasts, targets = make_evaluation_predictions(test, predictor, num_samples=config["evaluation"]["samples"])
-        forecasts, targets = list(forecasts), list(targets)
+        prediction_started = time.perf_counter()
+        completed_forecasts = []
+        write_json(folder / "progress.json", {
+            "stage": "test", "device": device if neural else "cpu",
+            "completed_windows": 0, "total_windows": len(test),
+            "prediction_seconds": 0.0,
+        })
+        for forecast in forecasts:
+            completed_forecasts.append(forecast)
+            count = len(completed_forecasts)
+            elapsed = time.perf_counter() - prediction_started
+            write_json(folder / "progress.json", {
+                "stage": "test", "device": device if neural else "cpu",
+                "completed_windows": count, "total_windows": len(test),
+                "prediction_seconds": elapsed,
+                "last_window_completed_unix": time.time(),
+            })
+            if count == 1 or count % 10 == 0 or count == len(test):
+                print(f"{method}: test {count}/{len(test)} windows, {elapsed:.1f}s", flush=True)
+        forecasts, targets = completed_forecasts, list(targets)
         metrics, per_series = Evaluator(num_workers=0)(targets, forecasts)
         result = {"CRPS9": float(metrics["mean_wQuantileLoss"]), "ND": float(metrics["ND"]),
                   "NRMSE": float(metrics["NRMSE"]), "windows": len(targets),
