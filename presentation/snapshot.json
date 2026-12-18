@@ -1,5 +1,5 @@
 {
-  "created": "18.12.2026 03:33 МСК",
+  "created": "18.12.2026 12:06 МСК",
   "sources": {
     "paper": "https://arxiv.org/abs/2410.03024",
     "paper_table": "https://arxiv.org/html/2410.03024v2#S4.T3",
@@ -288,6 +288,201 @@
   },
   "completed_test": [
     {
+      "dataset": "traffic",
+      "model": "tsflow_rollout3",
+      "test": {
+        "CRPS9": 0.20356971951666022,
+        "CRPS": 0.00985792041329948,
+        "ND": 0.24460271154796973,
+        "NRMSE": 0.48720740886439995,
+        "coverage80": 0.6256304702566384,
+        "width80": 0.02766135218545474,
+        "seconds": 7439.304087208002,
+        "windows": 6741,
+        "samples": 100,
+        "steps": 32
+      }
+    },
+    {
+      "dataset": "traffic",
+      "model": "dlinear",
+      "test": {
+        "CRPS9": 0.14331735113643157,
+        "ND": 0.17815858090454434,
+        "NRMSE": 0.4269469698405991,
+        "windows": 6741,
+        "total_seconds": 216.35138487501536
+      }
+    },
+    {
+      "dataset": "traffic",
+      "model": "tsflow",
+      "test": {
+        "CRPS9": 0.18915694804846905,
+        "CRPS": 0.009166622573020275,
+        "ND": 0.22983571217384613,
+        "NRMSE": 0.4845388299372817,
+        "coverage80": 0.6843816446620185,
+        "width80": 0.02847936991595332,
+        "seconds": 7439.5883042080095,
+        "windows": 6741,
+        "samples": 100,
+        "steps": 32
+      }
+    },
+    {
+      "dataset": "traffic",
+      "model": "ets",
+      "test": {
+        "CRPS9": 0.30721112919534405,
+        "ND": 0.2902494169700782,
+        "NRMSE": 0.6724302374988427,
+        "windows": 6741,
+        "total_seconds": 714.1846250409726
+      }
+    },
+    {
+      "dataset": "traffic",
+      "model": "seasonal",
+      "test": {
+        "CRPS9": 0.22094160732986123,
+        "ND": 0.22094160744459865,
+        "NRMSE": 0.5931158339886365,
+        "windows": 6741,
+        "total_seconds": 8.475510124932043
+      }
+    },
+    {
+      "dataset": "solar",
+      "model": "tsflow_rollout3",
+      "test": {
+        "CRPS9": 0.41428338425548666,
+        "CRPS": 11.858795769818517,
+        "ND": 0.48252977434104627,
+        "NRMSE": 0.9500522324019851,
+        "coverage80": 0.6667101147028154,
+        "width80": 17.691430682541228,
+        "seconds": 1050.4665461250115,
+        "windows": 959,
+        "samples": 100,
+        "steps": 32
+      }
+    },
+    {
+      "dataset": "solar",
+      "model": "dlinear",
+      "test": {
+        "CRPS9": 0.5638389782563938,
+        "ND": 0.719065716249747,
+        "NRMSE": 1.535778527634111,
+        "windows": 959,
+        "total_seconds": 40.975969000020996
+      }
+    },
+    {
+      "dataset": "solar",
+      "model": "tsflow",
+      "test": {
+        "CRPS9": 0.3687868158643939,
+        "CRPS": 10.322419992945179,
+        "ND": 0.4796094023628272,
+        "NRMSE": 0.9534273788235788,
+        "coverage80": 0.7934045881126173,
+        "width80": 31.42344643643197,
+        "seconds": 1044.0934777500806,
+        "windows": 959,
+        "samples": 100,
+        "steps": 32
+      }
+    },
+    {
+      "dataset": "solar",
+      "model": "ets",
+      "test": {
+        "CRPS9": 1.1004637656249956,
+        "ND": 1.0007936908817654,
+        "NRMSE": 2.0305921876585162,
+        "windows": 959,
+        "total_seconds": 27.85759758297354
+      }
+    },
+    {
+      "dataset": "solar",
+      "model": "seasonal",
+      "test": {
+        "CRPS9": 0.51209327122382,
+        "ND": 0.5120932718095201,
+        "NRMSE": 1.1676191203563069,
+        "windows": 959,
+        "total_seconds": 1.2279430420603603
+      }
+    },
+    {
+      "dataset": "uber",
+      "model": "tsflow_rollout3",
+      "test": {
+        "CRPS9": 0.23737562035377868,
+        "CRPS": 2.8722410137012457,
+        "ND": 0.2995428245479142,
+        "NRMSE": 0.712931105839323,
+        "coverage80": 0.6774809160305344,
+        "width80": 14.151944114646527,
+        "seconds": 278.92748004198074,
+        "windows": 262,
+        "samples": 100,
+        "steps": 32
+      }
+    },
+    {
+      "dataset": "uber",
+      "model": "dlinear",
+      "test": {
+        "CRPS9": 0.2449718602880337,
+        "ND": 0.2489021457903753,
+        "NRMSE": 0.5908239785475697,
+        "windows": 262,
+        "total_seconds": 31.077309374930337
+      }
+    },
+    {
+      "dataset": "uber",
+      "model": "tsflow",
+      "test": {
+        "CRPS9": 0.22975507615485885,
+        "CRPS": 2.793870415927115,
+        "ND": 0.2844121376583916,
+        "NRMSE": 0.6739355845281585,
+        "coverage80": 0.8134541984732825,
+        "width80": 16.47433775603617,
+        "seconds": 293.11155991605483,
+        "windows": 262,
+        "samples": 100,
+        "steps": 32
+      }
+    },
+    {
+      "dataset": "uber",
+      "model": "ets",
+      "test": {
+        "CRPS9": 0.6475310706910985,
+        "ND": 0.6309587591571775,
+        "NRMSE": 1.5455479561714913,
+        "windows": 262,
+        "total_seconds": 13.421416209079325
+      }
+    },
+    {
+      "dataset": "uber",
+      "model": "seasonal",
+      "test": {
+        "CRPS9": 0.2993399579313847,
+        "ND": 0.2993399579313846,
+        "NRMSE": 0.6956482350662281,
+        "windows": 262,
+        "total_seconds": 0.3474029160570353
+      }
+    },
+    {
       "dataset": "exchange",
       "model": "tsflow_rollout3",
       "test": {
@@ -305,6 +500,28 @@
     },
     {
       "dataset": "exchange",
+      "model": "arima",
+      "test": {
+        "CRPS9": 0.007121171794140487,
+        "ND": 0.009286604449329702,
+        "NRMSE": 0.013871880587355261,
+        "windows": 40,
+        "total_seconds": 3.2811745420331135
+      }
+    },
+    {
+      "dataset": "exchange",
+      "model": "dlinear",
+      "test": {
+        "CRPS9": 0.013587323411180314,
+        "ND": 0.01711165972943845,
+        "NRMSE": 0.0253819217222393,
+        "windows": 40,
+        "total_seconds": 27.865849624969997
+      }
+    },
+    {
+      "dataset": "exchange",
       "model": "tsflow",
       "test": {
         "CRPS9": 0.011343003956170682,
@@ -317,6 +534,202 @@
         "windows": 40,
         "samples": 100,
         "steps": 32
+      }
+    },
+    {
+      "dataset": "exchange",
+      "model": "ets",
+      "test": {
+        "CRPS9": 0.0070789120357574575,
+        "ND": 0.009304842943868737,
+        "NRMSE": 0.013885421395510978,
+        "windows": 40,
+        "total_seconds": 4.252341832965612
+      }
+    },
+    {
+      "dataset": "exchange",
+      "model": "seasonal",
+      "test": {
+        "CRPS9": 0.01074974784284811,
+        "ND": 0.01074974784284811,
+        "NRMSE": 0.01587757824831565,
+        "windows": 40,
+        "total_seconds": 0.07487191702239215
+      }
+    },
+    {
+      "dataset": "kddcup",
+      "model": "tsflow_rollout3",
+      "test": {
+        "CRPS9": 0.38231620713069675,
+        "CRPS": 16.551442457520498,
+        "ND": 0.4834125596089407,
+        "NRMSE": 1.12216689898309,
+        "coverage80": 0.694212962962963,
+        "width80": 54.58255010926047,
+        "seconds": 287.60523962497246,
+        "windows": 270,
+        "samples": 100,
+        "steps": 32
+      }
+    },
+    {
+      "dataset": "kddcup",
+      "model": "arima",
+      "test": {
+        "CRPS9": 0.6918370917427671,
+        "ND": 0.6458730917362213,
+        "NRMSE": 2.159540566330987,
+        "windows": 270,
+        "total_seconds": 1136.3725683330558
+      }
+    },
+    {
+      "dataset": "kddcup",
+      "model": "dlinear",
+      "test": {
+        "CRPS9": 0.376545026234655,
+        "ND": 0.4884775479600685,
+        "NRMSE": 1.080409241229043,
+        "windows": 270,
+        "total_seconds": 21.000850582960993
+      }
+    },
+    {
+      "dataset": "kddcup",
+      "model": "tsflow",
+      "test": {
+        "CRPS9": 0.3692073892560554,
+        "CRPS": 16.07528435121348,
+        "ND": 0.4639407217353126,
+        "NRMSE": 1.1413645172137783,
+        "coverage80": 0.8949845679012346,
+        "width80": 88.4001398015541,
+        "seconds": 287.81963020795956,
+        "windows": 270,
+        "samples": 100,
+        "steps": 32
+      }
+    },
+    {
+      "dataset": "kddcup",
+      "model": "ets",
+      "test": {
+        "CRPS9": 2.51093404901466,
+        "ND": 0.7196343534444432,
+        "NRMSE": 1.8351903841066264,
+        "windows": 270,
+        "total_seconds": 25.913168125087395
+      }
+    },
+    {
+      "dataset": "kddcup",
+      "model": "seasonal",
+      "test": {
+        "CRPS9": 0.560617114273461,
+        "ND": 0.5606171145741776,
+        "NRMSE": 1.3944529631556666,
+        "windows": 270,
+        "total_seconds": 0.3572773750638589
+      }
+    },
+    {
+      "dataset": "wiki",
+      "model": "ets",
+      "test": {
+        "CRPS9": 0.544363160892743,
+        "ND": 0.43624824132464374,
+        "NRMSE": 3.891364273458585,
+        "windows": 10000,
+        "total_seconds": 36.86560424999334
+      }
+    },
+    {
+      "dataset": "wiki",
+      "model": "seasonal",
+      "test": {
+        "CRPS9": 0.40966723320645065,
+        "ND": 0.40966723320645065,
+        "NRMSE": 2.9508212221919954,
+        "windows": 10000,
+        "total_seconds": 13.087535750004463
+      }
+    },
+    {
+      "dataset": "m4",
+      "model": "tsflow_rollout3",
+      "test": {
+        "CRPS9": 0.03375914614090428,
+        "CRPS": 227.8592119648115,
+        "ND": 0.0426780202445377,
+        "NRMSE": 0.21392319264707266,
+        "coverage80": 0.7495471014492754,
+        "width80": 1159.3588802289948,
+        "seconds": 434.40606125001796,
+        "windows": 414,
+        "samples": 100,
+        "steps": 32
+      }
+    },
+    {
+      "dataset": "m4",
+      "model": "arima",
+      "test": {
+        "CRPS9": 0.036788385668523604,
+        "ND": 0.046940826369890644,
+        "NRMSE": 0.2738305392030972,
+        "windows": 414,
+        "total_seconds": 2591.765617917059
+      }
+    },
+    {
+      "dataset": "m4",
+      "model": "dlinear",
+      "test": {
+        "CRPS9": 0.03545495602693297,
+        "ND": 0.039234001827731055,
+        "NRMSE": 0.16398982729131728,
+        "windows": 414,
+        "total_seconds": 31.37779408309143
+      }
+    },
+    {
+      "dataset": "m4",
+      "model": "tsflow",
+      "test": {
+        "CRPS9": 0.03482174539710881,
+        "CRPS": 236.42115860167158,
+        "ND": 0.044133123582435346,
+        "NRMSE": 0.2319886947909434,
+        "coverage80": 0.8008252818035426,
+        "width80": 1298.4814864487598,
+        "seconds": 441.9893820420839,
+        "windows": 414,
+        "samples": 100,
+        "steps": 32
+      }
+    },
+    {
+      "dataset": "m4",
+      "model": "ets",
+      "test": {
+        "CRPS9": 27.84123390503248,
+        "ND": 0.0870334293677807,
+        "NRMSE": 0.4225010059714493,
+        "windows": 414,
+        "total_seconds": 36.623332874965854
+      }
+    },
+    {
+      "dataset": "m4",
+      "model": "seasonal",
+      "test": {
+        "CRPS9": 0.04830919413725702,
+        "ND": 0.04830919413724392,
+        "NRMSE": 0.2595484072062948,
+        "windows": 414,
+        "total_seconds": 0.573872167035006
       }
     },
     {
@@ -337,6 +750,17 @@
     },
     {
       "dataset": "electricity",
+      "model": "dlinear",
+      "test": {
+        "CRPS9": 0.06500272405260026,
+        "ND": 0.08029889758315356,
+        "NRMSE": 0.7249690074201313,
+        "windows": 2590,
+        "total_seconds": 91.22843858296983
+      }
+    },
+    {
+      "dataset": "electricity",
       "model": "tsflow",
       "test": {
         "CRPS9": 0.07079125699962309,
@@ -349,6 +773,28 @@
         "windows": 2590,
         "samples": 100,
         "steps": 32
+      }
+    },
+    {
+      "dataset": "electricity",
+      "model": "ets",
+      "test": {
+        "CRPS9": 0.06087014185982583,
+        "ND": 0.07251410568779958,
+        "NRMSE": 0.5233111951698972,
+        "windows": 2590,
+        "total_seconds": 210.13688374997582
+      }
+    },
+    {
+      "dataset": "electricity",
+      "model": "seasonal",
+      "test": {
+        "CRPS9": 0.06930025709958525,
+        "ND": 0.06930025705192357,
+        "NRMSE": 0.5310696462736778,
+        "windows": 2590,
+        "total_seconds": 3.4918362500611693
       }
     }
   ],

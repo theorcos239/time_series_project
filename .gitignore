@@ -33,3 +33,5 @@ presentation/previews/
 presentation/layout_check.json
 presentation/verification.json
 ~$*
+
+presentation/*_layout_check.json
