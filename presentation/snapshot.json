@@ -1,5 +1,5 @@
 {
-  "created": "18.12.2026 12:25 МСК",
+  "created": "18.12.2026 12:31 МСК",
   "sources": {
     "paper": "https://arxiv.org/abs/2410.03024",
     "paper_table": "https://arxiv.org/html/2410.03024v2#S4.T3",
@@ -566,6 +566,17 @@
     },
     {
       "dataset": "exchange",
+      "model": "patchtst",
+      "test": {
+        "CRPS9": 0.00980153104654689,
+        "ND": 0.012223890095697807,
+        "NRMSE": 0.017694712819841273,
+        "windows": 40,
+        "total_seconds": 37.95600720890798
+      }
+    },
+    {
+      "dataset": "exchange",
       "model": "tsflow",
       "test": {
         "CRPS9": 0.011343003956170682,
@@ -653,6 +664,17 @@
     },
     {
       "dataset": "kddcup",
+      "model": "patchtst",
+      "test": {
+        "CRPS9": 0.3188795624553526,
+        "ND": 0.3817714751798836,
+        "NRMSE": 0.9539915673403572,
+        "windows": 270,
+        "total_seconds": 37.9448977089487
+      }
+    },
+    {
+      "dataset": "kddcup",
       "model": "tsflow",
       "test": {
         "CRPS9": 0.3692073892560554,
@@ -687,6 +709,17 @@
         "NRMSE": 1.3944529631556666,
         "windows": 270,
         "total_seconds": 0.3572773750638589
+      }
+    },
+    {
+      "dataset": "wiki",
+      "model": "deepar",
+      "test": {
+        "CRPS9": 0.2514147460581316,
+        "ND": 0.28851999893005453,
+        "NRMSE": 2.073960635707443,
+        "windows": 10000,
+        "total_seconds": 192.77470799989533
       }
     },
     {
@@ -773,6 +806,17 @@
     },
     {
       "dataset": "m4",
+      "model": "patchtst",
+      "test": {
+        "CRPS9": 0.06693577166178043,
+        "ND": 0.08864916358023053,
+        "NRMSE": 0.5716812877131088,
+        "windows": 414,
+        "total_seconds": 54.09792820806615
+      }
+    },
+    {
+      "dataset": "m4",
       "model": "tsflow",
       "test": {
         "CRPS9": 0.03482174539710881,
@@ -845,6 +889,17 @@
         "NRMSE": 0.7249690074201313,
         "windows": 2590,
         "total_seconds": 91.22843858296983
+      }
+    },
+    {
+      "dataset": "electricity",
+      "model": "patchtst",
+      "test": {
+        "CRPS9": 0.06154956630323077,
+        "ND": 0.07635513587227871,
+        "NRMSE": 0.6364898036567962,
+        "windows": 2590,
+        "total_seconds": 115.08930204203352
       }
     },
     {

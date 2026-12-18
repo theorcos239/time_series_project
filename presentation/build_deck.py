@@ -555,7 +555,7 @@ def slides(d, selected):
         d.text('Условие c: история, GP-среднее и маска наблюдений',40,469,800,24,size=16,color=MUTED)
 
     if 13 in selected:
-        d.slide_new('После своего шага: почему делим на 1 − t?', '07 / моя поправка',
+        d.slide_new('Три шага своей сети → четыре слагаемых loss', '07 / моя поправка',
             'В моём варианте после обычной обучающей смеси выполняются три шага текущей сети. '
             'После каждого шага строится новая обучающая пара; градиенты через перемещение отсоединены. '
             'Настоящее будущее y известно на train. От текущего x_t до него осталось смещение y−x_t '
@@ -566,20 +566,26 @@ def slides(d, selected):
             'не скорость: за остаток времени при такой постоянной скорости до y не дойти. '
             'Шаг Эйлера использует эту скорость с множителем dt. До t=1 таргет не вычисляем; '
             'в реализации t0≤.5 и сумма трёх шагов равна .4, поэтому t≤.9. '
-            'Обычная потеря сохранена, вместе усредняются четыре loss. Вычислительная стоимость выше.')
-        d.text('3 шага своей сети → новые обучающие пары',45,143,860,31,size=22,color=ORANGE)
-        d.equation(r'x_t',72,211,85,50)
-        d.arrow(183,238,445,238,color=TEAL)
-        d.equation(r'y',460,211,65,50)
-        d.equation(r'y-x_t',238,187,145,38,color=TEAL)
-        d.text('осталось пройти',226,265,215,27,size=17,color=MUTED)
-        d.equation(r't',89,319,45,33)
-        d.arrow(183,337,445,337,color=MUTED)
-        d.equation(r'1',474,319,45,33)
-        d.text('осталось времени: 1 − t',205,360,315,28,size=17,color=MUTED)
-        d.rect(572,192,348,202,fill=WHITE)
-        d.text('Целевая скорость',595,211,300,30,size=22,bold=True,color=TEAL)
-        d.equation(r'u_t=\frac{y-x_t}{1-t}',600,265,290,88,color=TEAL)
+            'Обычная потеря считается на отдельной смеси с t из [0,1]; старт rollout имеет своё t0 из [0,.5]. '
+            'Вместе усредняются четыре loss. Вычислительная стоимость выше.')
+        for j,x in enumerate([45,280,515,750]):
+            d.rect(x,153,165,86,fill=WHITE)
+            d.equation(r'x^{('+str(j)+r')}',x+37,169,90,47)
+            if j<3:
+                d.arrow(x+173,196,x+223,196,color=ORANGE)
+                d.text('шаг '+str(j+1),x+174,158,58,22,size=12,color=ORANGE)
+            if j:
+                d.arrow(x+82,245,x+82,267,color=MUTED)
+            else:
+                d.text('FM: отдельная смесь',x,249,175,20,size=12,color=MUTED)
+            label=r'\mathcal{L}_{\mathrm{FM}}' if j==0 else r'\mathcal{L}_{'+str(j)+'}'
+            d.equation(label,x+35,275,95,37,color=TEAL)
+        d.text('После каждого шага — новый таргет; градиенты через шаги отсоединены.',45,324,875,27,size=17,color=MUTED)
+        d.equation(r'u_j=\frac{y-x^{(j)}}{1-t_j}',55,376,275,66,color=TEAL)
+        d.text('остаток пути / остаток времени',45,451,325,24,size=15,color=MUTED)
+        d.rect(385,363,535,119,fill=LIGHT)
+        d.equation(r'\mathcal{L}=\frac{\mathcal{L}_{\mathrm{FM}}+\mathcal{L}_1+\mathcal{L}_2+\mathcal{L}_3}{4}',405,377,495,61)
+        d.equation(r'\mathcal{L}_j=\|v_\theta(x^{(j)},t_j,c)-u_j\|_2^2',415,445,475,25,color=TEAL)
 
     if 14 in selected:
         d.slide_new('Train, validation и test выполняют разные роли', '13 / протокол данных',
