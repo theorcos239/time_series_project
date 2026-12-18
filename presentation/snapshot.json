@@ -1,5 +1,5 @@
 {
-  "created": "18.12.2026 12:31 МСК",
+  "created": "18.12.2026 12:41 МСК",
   "sources": {
     "paper": "https://arxiv.org/abs/2410.03024",
     "paper_table": "https://arxiv.org/html/2410.03024v2#S4.T3",
@@ -327,6 +327,17 @@
     },
     {
       "dataset": "traffic",
+      "model": "patchtst",
+      "test": {
+        "CRPS9": 0.12134754618584731,
+        "ND": 0.1491115660204183,
+        "NRMSE": 0.43691355930508585,
+        "windows": 6741,
+        "total_seconds": 282.0515469999518
+      }
+    },
+    {
+      "dataset": "traffic",
       "model": "tsflow",
       "test": {
         "CRPS9": 0.18915694804846905,
@@ -403,6 +414,17 @@
     },
     {
       "dataset": "solar",
+      "model": "patchtst",
+      "test": {
+        "CRPS9": 0.7009565488062808,
+        "ND": 0.9428782549793678,
+        "NRMSE": 1.9335001633950781,
+        "windows": 959,
+        "total_seconds": 62.78439425001852
+      }
+    },
+    {
+      "dataset": "solar",
       "model": "tsflow",
       "test": {
         "CRPS9": 0.3687868158643939,
@@ -475,6 +497,17 @@
         "NRMSE": 0.5908239785475697,
         "windows": 262,
         "total_seconds": 31.077309374930337
+      }
+    },
+    {
+      "dataset": "uber",
+      "model": "patchtst",
+      "test": {
+        "CRPS9": 0.19006218208094758,
+        "ND": 0.24063605757366743,
+        "NRMSE": 0.5840878669289995,
+        "windows": 262,
+        "total_seconds": 59.95878720888868
       }
     },
     {

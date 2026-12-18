@@ -588,21 +588,28 @@ def slides(d, selected):
         d.equation(r'\mathcal{L}_j=\|v_\theta(x^{(j)},t_j,c)-u_j\|_2^2',415,445,475,25,color=TEAL)
 
     if 14 in selected:
-        d.slide_new('Train, validation и test выполняют разные роли', '13 / протокол данных',
-            'Официальный test берётся из GluonTS. Из исходного train отделяем последние H×R точек под validation, '
-            'где R — число rolling windows. Градиенты считаются только на train. До 128 фиксированных validation-окон '
-            'выбирают checkpoint и раннюю остановку. Четыре окна из них используются для картинок. '
-            'Test не участвует в подборе эпох. В отличие от старого smoke, итоговые метрики считаются по всем '
-            'допустимым test-окнам. Окно — пара: 240 прошлых значений и H будущих. Разные панели могут относиться '
-            'к разным рядам; например, Electricity — IDs 0,2,5,8, тогда как первые четыре Exchange — один ряд.')
-        for x,w,name,desc,col in [(40,390,'TRAIN','обновление весов',TEAL),(442,232,'VALIDATION','выбор эпохи',GOLD),(686,234,'TEST','итоговая оценка',BLUE)]:
-            d.rect(x,169,w,91,fill=col);d.text(name,x+18,185,w-30,31,size=23,bold=True,color=INK if col==GOLD else WHITE)
-            d.text(desc,x+18,225,w-30,25,size=15,color=INK if col==GOLD else WHITE)
-        d.arrow(40,285,920,285,color=MUTED)
-        for x,val,lab in [(55,'240','прошлых точек'),(350,'128','validation-окон максимум'),(680,'весь test','для итоговых метрик')]:
-            d.text(val,x,322,280,65,size=46,bold=True,color=TEAL if x<600 else BLUE)
-            d.text(lab,x,392,280,45,size=17,color=MUTED)
-        d.text('8 датасетов · до 50 эпох · 8 бейзлайнов · один seed',55,463,850,28,size=19,bold=True)
+        d.slide_new('Параметры нашего эксперимента', '08 / настройки запуска',
+            'Параметры взяты из configs/comparison. Фиксированная предыстория L=240, горизонт H=24,30 или48 '
+            'в зависимости от датасета; общее окно TSFlow имеет L+H точек. Батч — 16 окон, '
+            '64 батча на эпоху, то есть 1024 выборки окон на эпоху; это не полный проход по датасету. '
+            'До50 эпох, минимум10, patience8, min_delta1e-4. AdamW с lr1e-3 и weight_decay0, '
+            'clip norm .5, EMA .9999. Валидация каждую эпоху: до128 фиксированных окон и16 сценариев. '
+            'Итоговый test: все допустимые окна,100 сценариев,32 шага Эйлера, eval batch2. '
+            'Один seed6432. Эти параметры относятся к учебному эксперименту, а не бюджету авторов статьи. '
+            'Бейзлайны используют тот же лимит истории; у WaveNet эффективная история128, уDeepAR239+lag1.',
+            source='configs/comparison · Conditional TSFlow OU')
+        d.rect(40,143,610,64,fill=TEAL)
+        d.text('История: L = 240 точек',61,162,560,31,size=24,bold=True,color=WHITE)
+        d.rect(660,143,260,64,fill=BLUE)
+        d.text('H = 24 / 30 / 48',680,162,225,31,size=22,bold=True,color=WHITE)
+        entries=[('16','окон в батче'),('64','батча на эпоху'),('≤ 50','эпох обучения'),
+                 ('0.001','learning rate · AdamW'),('32','шага Эйлера'),('100','сценариев на test-окно')]
+        for i,(value,label) in enumerate(entries):
+            x=40+(i%3)*300;y=225+(i//3)*117
+            d.rect(x,y,280,102,fill=WHITE)
+            d.text(value,x+17,y+10,245,49,size=37,bold=True,color=TEAL if i<3 else BLUE)
+            d.text(label,x+17,y+66,250,25,size=16,color=MUTED)
+        d.text('Early stopping: минимум 10 эпох · patience 8   |   EMA 0.9999 · clip 0.5',45,464,880,25,size=16,color=MUTED)
 
     if 15 in selected:
         d.slide_new('Восемь датасетов, три горизонта', '14 / данные',
