@@ -1,5 +1,5 @@
 {
-  "created": "18.12.2026 12:06 МСК",
+  "created": "18.12.2026 12:14 МСК",
   "sources": {
     "paper": "https://arxiv.org/abs/2410.03024",
     "paper_table": "https://arxiv.org/html/2410.03024v2#S4.T3",
@@ -500,6 +500,17 @@
     },
     {
       "dataset": "exchange",
+      "model": "deepar",
+      "test": {
+        "CRPS9": 0.011214147481134508,
+        "ND": 0.013161238793049378,
+        "NRMSE": 0.022688363164930798,
+        "windows": 40,
+        "total_seconds": 50.902820124989375
+      }
+    },
+    {
+      "dataset": "exchange",
       "model": "arima",
       "test": {
         "CRPS9": 0.007121171794140487,
@@ -636,6 +647,17 @@
     },
     {
       "dataset": "wiki",
+      "model": "dlinear",
+      "test": {
+        "CRPS9": 0.2728014507199471,
+        "ND": 0.3229910542897301,
+        "NRMSE": 2.1173786685541316,
+        "windows": 10000,
+        "total_seconds": 300.0158325829543
+      }
+    },
+    {
+      "dataset": "wiki",
       "model": "ets",
       "test": {
         "CRPS9": 0.544363160892743,
@@ -746,6 +768,17 @@
         "windows": 2590,
         "samples": 100,
         "steps": 32
+      }
+    },
+    {
+      "dataset": "electricity",
+      "model": "deepar",
+      "test": {
+        "CRPS9": 0.13183746814768227,
+        "ND": 0.16094165276622016,
+        "NRMSE": 1.8683578547853563,
+        "windows": 2590,
+        "total_seconds": 114.5249625829747
       }
     },
     {

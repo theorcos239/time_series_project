@@ -371,12 +371,13 @@ def slides(d, selected):
         d.slide_new('', 'ICLR 2025 / разбор статьи и эксперимент',
             'Статья Kollovieh и соавторов: '+SOURCES['paper']+'. Flow matching и S4 существовали до TSFlow. '
             'Здесь разбираются GP priors, условный прогноз и собственный эксперимент с поправками. '
-            'Кривые на обложке — схема, не результаты обучения.', dark=True, source='[1] Kollovieh et al., ICLR 2025')
+            'Начальное распределение GP переносится в распределение возможных будущих траекторий при данной истории. '
+            'Для переноса обучаем поле скоростей. Кривые на обложке — схема, не результаты обучения.', dark=True, source='[1] Kollovieh et al., ICLR 2025')
         d.text('TSFlow',40,92,650,95,size=76,bold=True,color=BG)
-        d.text('Прогнозирование\nчерез поле скоростей',43,189,720,95,size=33,color=BG)
-        d.rect(408,270,512,203,fill=BG)
-        d.image('cover_flow',420,276,487,190)
-        d.chip('GAUSSIAN PROCESS → FLOW',43,321,312,TEAL)
+        d.text('Переносим распределение случайных траекторий\nв распределение возможных продолжений ряда',43,194,875,82,size=28,color=BG)
+        d.rect(408,333,512,150,fill=BG)
+        d.image('cover_flow',420,339,487,137)
+        d.text('Для этого обучаем поле скоростей с учётом истории.',43,290,875,34,size=22,color=GOLD)
         d.text('Flow Matching with Gaussian Process Priors\nfor Probabilistic Time Series Forecasting',43,378,350,50,size=14,color='C5D6D5')
         d.text('Marcel Kollovieh · Marten Lienen · David Lüdke\nLeo Schwinn · Stephan Günnemann',43,444,350,38,size=11,color='A9C0C2')
 
