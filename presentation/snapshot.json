@@ -1,5 +1,5 @@
 {
-  "created": "18.12.2026 12:14 МСК",
+  "created": "18.12.2026 12:17 МСК",
   "sources": {
     "paper": "https://arxiv.org/abs/2410.03024",
     "paper_table": "https://arxiv.org/html/2410.03024v2#S4.T3",
@@ -587,6 +587,17 @@
     },
     {
       "dataset": "kddcup",
+      "model": "deepar",
+      "test": {
+        "CRPS9": 0.3334367989267404,
+        "ND": 0.38933284225303966,
+        "NRMSE": 0.9014652746052868,
+        "windows": 270,
+        "total_seconds": 151.72105179203209
+      }
+    },
+    {
+      "dataset": "kddcup",
       "model": "arima",
       "test": {
         "CRPS9": 0.6918370917427671,
@@ -692,6 +703,17 @@
         "windows": 414,
         "samples": 100,
         "steps": 32
+      }
+    },
+    {
+      "dataset": "m4",
+      "model": "deepar",
+      "test": {
+        "CRPS9": 0.11442434591585893,
+        "ND": 0.14053070012145305,
+        "NRMSE": 0.8852623842799167,
+        "windows": 414,
+        "total_seconds": 75.21800320793409
       }
     },
     {

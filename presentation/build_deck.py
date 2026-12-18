@@ -99,6 +99,14 @@ def minimal(ax, ticks=True):
 
 
 def chart_assets():
+    from matplotlib.path import Path as PlotPath
+    from matplotlib.patches import PathPatch
+    fig,ax=plt.subplots(figsize=(6,.45))
+    verts=[(0,1),(0,.5),(.04,.5),(.08,.5),(.42,.5),(.48,.5),(.5,0),(.52,.5),(.58,.5),(.92,.5),(.96,.5),(1,.5),(1,1)]
+    codes=[PlotPath.MOVETO]+[PlotPath.CURVE4]*12
+    ax.add_patch(PathPatch(PlotPath(verts,codes),fill=False,lw=1.5,color=f"#{INK}"))
+    ax.set_xlim(-.01,1.01);ax.set_ylim(-.1,1.1);ax.axis('off')
+    savefig(fig,'underbrace')
     rng = np.random.default_rng(42)
     h = np.arange(24)
     y = 1.2 + .6*np.sin((h-3)/4) + .12*np.cos(h*1.1)
@@ -374,24 +382,33 @@ def slides(d, selected):
             'Начальное распределение GP переносится в распределение возможных будущих траекторий при данной истории. '
             'Для переноса обучаем поле скоростей. Кривые на обложке — схема, не результаты обучения.', dark=True, source='[1] Kollovieh et al., ICLR 2025')
         d.text('TSFlow',40,92,650,95,size=76,bold=True,color=BG)
-        d.text('Переносим распределение случайных траекторий\nв распределение возможных продолжений ряда',43,194,875,82,size=28,color=BG)
-        d.rect(408,333,512,150,fill=BG)
-        d.image('cover_flow',420,339,487,137)
-        d.text('Для этого обучаем поле скоростей с учётом истории.',43,290,875,34,size=22,color=GOLD)
+        d.text('Прогнозирование\nчерез поле скоростей',43,189,720,95,size=33,color=BG)
+        d.rect(408,270,512,203,fill=BG)
+        d.image('cover_flow',420,276,487,190)
+        d.chip('GAUSSIAN PROCESS → FLOW',43,321,312,TEAL)
         d.text('Flow Matching with Gaussian Process Priors\nfor Probabilistic Time Series Forecasting',43,378,350,50,size=14,color='C5D6D5')
         d.text('Marcel Kollovieh · Marten Lienen · David Lüdke\nLeo Schwinn · Stephan Günnemann',43,444,350,38,size=11,color='A9C0C2')
 
     if 2 in selected:
-        d.slide_new('Хватит ли мощности завтра?', '01 / зачем распределение',
-            'Возьмём прогноз нагрузки. Один прогноз не показывает, насколько вероятен выход за доступную мощность. '
-            'Набор совместных сценариев позволяет оценить вероятность превышения хотя бы в один час, выбрать запас '
-            'и оценить суммарную нагрузку. Для таких событий важны зависимости между часами: отдельных интервалов '
-            'недостаточно. График здесь синтетический; порог иллюстративный, это не результат модели.')
-        d.image('forecast_distribution',45,143,610,285)
-        d.text('Одна линия скрывает риск',680,158,240,65,size=24,bold=True)
-        d.text('Как часто нагрузка\nпревысит мощность?',680,253,240,65,size=21,color=TEAL)
-        d.equation(r'P\left(\max_{1\leq h\leq H}y_h>C\mid c\right)',660,349,260,65)
-        d.text('Сценарии будущего → вероятность перегрузки → запас мощности',50,457,870,35,size=21,bold=True,color=TEAL)
+        d.slide_new('Из одного распределения — в другое', '01 / идея',
+            'При фиксированной истории c начинаем с распределения случайных траекторий. '
+            'Обучаем поле скоростей: каждая траектория движется по нему, а всё начальное распределение '
+            'преобразуется в распределение сценариев будущего. В TSFlow старт задаёт гауссовский процесс. '
+            'Сценарии нужны, например, чтобы оценить вероятность превышения доступной мощности '
+            'и выбрать запас. Это распределение возможных продолжений, а не один правильный ответ.',
+            source='[1] TSFlow · [3] Flow Matching')
+        d.equation(r'z\sim p_0(\cdot\mid c)',55,226,270,62,color=INK)
+        d.equation(r'\frac{dx}{dt}=v_\theta(x,t,c)',345,164,270,68,color=TEAL)
+        d.arrow(350,255,610,255,color=TEAL)
+        d.equation(r'y\sim p_\theta(\cdot\mid c)',635,226,270,62,color=INK)
+        d.image('underbrace',70,299,240,20)
+        d.image('underbrace',650,299,240,20)
+        d.text('начальные траектории',65,334,285,30,size=21,color=MUTED)
+        d.text('сценарии будущего',660,334,260,30,size=21,color=TEAL)
+        d.rect(40,405,880,73,fill=LIGHT)
+        d.equation(r'c',62,426,25,26,color=TEAL)
+        d.text('— наблюдаемая история',93,426,330,28,size=18)
+        d.text('Учим поле скоростей, которое переносит распределение.',440,420,460,48,size=18,bold=True,color=TEAL)
 
     if 3 in selected:
         d.slide_new('Как получить разные продолжения одной истории?', '02 / идея flow matching',
