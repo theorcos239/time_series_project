@@ -1,0 +1,35 @@
+# Local environment and downloaded sources
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+data/
+runs/
+author_code/
+*.ckpt
+*.pt
+*.pth
+*.log
+*.pid
+*.lock
+
+# Generated plans and live process state
+configs/main/
+configs/ablation/
+configs/rollout/
+configs/comparison/jobs.json
+results/comparison/*queue*.json
+results/comparison/verification.json
+results/verification.json
+results/status.json
+
+# Keep final figures, omit per-epoch and generated rendering assets
+visualizations/**/validation/epoch_*/
+presentation/assets/
+presentation/previews/
+presentation/layout_check.json
+presentation/verification.json
+~$*

@@ -1,0 +1,75 @@
+{
+  "dataset": "solar",
+  "dataset_name": "solar_nips",
+  "mode": "conditional",
+  "seed": 6432,
+  "profile": "comparison",
+  "device": "mps",
+  "model": {
+    "setting": "univariate",
+    "target_dim": 1,
+    "context_length": 240,
+    "prediction_length": 24,
+    "frequency": "H",
+    "normalization": "mean",
+    "use_lags": false,
+    "use_ema": true,
+    "num_steps": 32,
+    "solver": "euler",
+    "matching": "random",
+    "backbone_params": {
+      "input_dim": 1,
+      "output_dim": 1,
+      "step_emb": 64,
+      "num_residual_blocks": 3,
+      "residual_block": "s4",
+      "hidden_dim": 64,
+      "dropout": 0.0,
+      "init_skip": false,
+      "feature_skip": true
+    },
+    "prior_params": {
+      "kernel": "ou",
+      "gamma": 1.0,
+      "context_freqs": 10
+    },
+    "optimizer_params": {
+      "lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "ema_params": {
+      "beta": 0.9999,
+      "update_after_step": 128,
+      "update_every": 1
+    }
+  },
+  "training": {
+    "epochs": 50,
+    "batches": 64,
+    "batch_size": 16,
+    "val_every": 1,
+    "clip": 0.5,
+    "min_epochs": 10,
+    "patience": 8,
+    "min_delta": 0.0001
+  },
+  "evaluation": {
+    "samples": 100,
+    "val_samples": 16,
+    "batch_size": 2,
+    "limit": null,
+    "generation_samples": 10000,
+    "checkpoint_val_limit": 128
+  },
+  "train_series_limit": null,
+  "guidance_grid": [
+    8,
+    16,
+    24,
+    32
+  ],
+  "prior_iterations": 4,
+  "rollout_rounds": 0,
+  "fixed_history": 240,
+  "validation_artifacts": true
+}
