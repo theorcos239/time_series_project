@@ -1,5 +1,5 @@
 {
-  "created": "18.12.2026 13:09 МСК",
+  "created": "18.12.2026 13:13 МСК",
   "sources": {
     "paper": "https://arxiv.org/abs/2410.03024",
     "paper_table": "https://arxiv.org/html/2410.03024v2#S4.T3",
@@ -808,6 +808,17 @@
         "NRMSE": 2.073960635707443,
         "windows": 10000,
         "total_seconds": 192.77470799989533
+      }
+    },
+    {
+      "dataset": "wiki",
+      "model": "wavenet",
+      "test": {
+        "CRPS9": 0.21459604087792547,
+        "ND": 0.24697371967589485,
+        "NRMSE": 2.01958764947885,
+        "windows": 10000,
+        "total_seconds": 314.7989335829625
       }
     },
     {
