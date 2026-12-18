@@ -224,16 +224,18 @@ def chart_assets():
     for ax in axes:minimal(ax)
     fig.tight_layout();savefig(fig,'training_curves')
     if SNAPSHOT['completed_test']:
-        methods=['tsflow','tsflow_rollout3','seasonal','arima','ets','deepar','dlinear','tft','wavenet','patchtst']
-        labels=['TSFlow','TSFlow + 3','Seasonal','ARIMA','ETS','DeepAR','DLinear','TFT','WaveNet','PatchTST']
+        methods=['tsflow','tsflow_rollout3','seasonal','ets','deepar','dlinear','wavenet','patchtst']
+        shown_names=[name for name in names if name!='wiki']
+        labels=['TSFlow','TSFlow + 3','Seasonal','ETS','DeepAR','DLinear','WaveNet','PatchTST']
         frame=pd.DataFrame([{**row,**row['test']} for row in SNAPSHOT['completed_test']])
-        table=frame.pivot(index='model',columns='dataset',values='CRPS9').reindex(index=methods,columns=names)
+        table=frame.pivot(index='model',columns='dataset',values='CRPS9').reindex(index=methods,columns=shown_names)
+        table.rename(index=dict(zip(methods,labels))).to_csv(HERE/'test_table.csv')
         fig,ax=plt.subplots(figsize=(11,4.4))
         cmap=plt.get_cmap('YlGn_r').copy();cmap.set_bad('#E4EDEA')
         ax.imshow(np.ma.masked_invalid(table.rank(axis=0,pct=True).to_numpy()),cmap=cmap,vmin=0,vmax=1,aspect='auto')
-        ax.set_xticks(range(8),names,fontsize=10);ax.set_yticks(range(10),labels,fontsize=10)
-        for i in range(10):
-            for j in range(8):
+        ax.set_xticks(range(len(shown_names)),shown_names,fontsize=10);ax.set_yticks(range(len(methods)),labels,fontsize=10)
+        for i in range(len(methods)):
+            for j in range(len(shown_names)):
                 value=table.iloc[i,j]
                 ax.text(j,i,f'{value:.3f}' if np.isfinite(value) else '—',ha='center',va='center',fontsize=10,
                         weight='bold' if value==table.iloc[:,j].min() else 'normal')
@@ -723,17 +725,17 @@ def slides(d, selected):
             d.rect(720+i*10,462,10,12,fill=rgb,radius=0)
         d.text('t = 0',716,479,90,16,size=10,color=MUTED);d.text('t = 1',871,479,50,16,size=10,color=MUTED)
 
-        done=len(SNAPSHOT['completed_test'])
+        done=sum(row['dataset']!='wiki' and row['model'] not in ['arima','tft'] for row in SNAPSHOT['completed_test'])
     if 23 in selected:
         d.slide_new('Итоговый test: отдельный этап', '22 / проверка гипотезы',
             'Финальные результаты появляются только после выбора лучшей validation-эпохи. Test не влияет '
             'на обучение. По каждому датасету строится агрегированное сравнение с восемью бейзлайнами и '
-            'два прогноза на одном test-окне. Таблица содержит CRPS9, ND, NRMSE. На момент этой версии готовы '
-            f'{done}/80 задач. Старые smoke-результаты не подставляются. Пересборка презентации заново '
+            'два прогноза на одном test-окне. На слайде CRPS9 для семи датасетов; Wiki, TFT и AutoARIMA исключены из показа. На момент этой версии готовы '
+            f'{done}/56 показанных задач. Старые smoke-результаты не подставляются. Пересборка презентации заново '
             'считывает snapshot результатов. Основной вопрос — улучшает ли rollout качество при учёте дополнительного времени.')
         if done:
             d.image('own_results',40,143,880,288)
-            d.text(f'CRPS9 ↓: ошибка девяти квантилей · готово {done} / 80',50,449,865,30,size=18,color=MUTED)
+            d.text(f'CRPS9 ↓: ошибка девяти квантилей · готово {done} / 56',50,449,865,30,size=18,color=MUTED)
             d.text(SNAPSHOT['created'],50,480,500,18,size=11,color=MUTED)
         else:
             d.equation(r'\Delta\mathrm{CRPS}_9=\mathrm{CRPS}_9^{\mathrm{rollout}}-\mathrm{CRPS}_9^{\mathrm{base}}',65,145,830,55)
@@ -741,7 +743,7 @@ def slides(d, selected):
                 d.card(title,sub,x,244,280,120)
             d.arrow(323,302,334,302);d.arrow(623,302,634,302)
             d.rect(40,398,880,80,fill=LIGHT)
-            d.text(f'Готово {done} / 80',62,417,270,45,size=30,bold=True,color=TEAL)
+            d.text(f'Готово {done} / 56',62,417,270,45,size=30,bold=True,color=TEAL)
             d.text('Срез на '+SNAPSHOT['created']+'\nОбучение и итоговая оценка продолжаются',365,416,530,48,size=17,color=MUTED)
 
     if 24 in selected:

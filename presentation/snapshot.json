@@ -1,5 +1,5 @@
 {
-  "created": "18.12.2026 12:41 МСК",
+  "created": "18.12.2026 13:09 МСК",
   "sources": {
     "paper": "https://arxiv.org/abs/2410.03024",
     "paper_table": "https://arxiv.org/html/2410.03024v2#S4.T3",
@@ -316,6 +316,17 @@
     },
     {
       "dataset": "traffic",
+      "model": "wavenet",
+      "test": {
+        "CRPS9": 0.13488305386943059,
+        "ND": 0.16283756982154743,
+        "NRMSE": 0.44239921940772814,
+        "windows": 6741,
+        "total_seconds": 240.4900218329858
+      }
+    },
+    {
+      "dataset": "traffic",
       "model": "dlinear",
       "test": {
         "CRPS9": 0.14331735113643157,
@@ -403,6 +414,17 @@
     },
     {
       "dataset": "solar",
+      "model": "wavenet",
+      "test": {
+        "CRPS9": 0.4353196150374566,
+        "ND": 0.5451114121751134,
+        "NRMSE": 1.0676867522935252,
+        "windows": 959,
+        "total_seconds": 165.80775741592515
+      }
+    },
+    {
+      "dataset": "solar",
       "model": "dlinear",
       "test": {
         "CRPS9": 0.5638389782563938,
@@ -486,6 +508,17 @@
         "NRMSE": 0.9625329834576339,
         "windows": 262,
         "total_seconds": 84.68564799998421
+      }
+    },
+    {
+      "dataset": "uber",
+      "model": "wavenet",
+      "test": {
+        "CRPS9": 0.22153032484233012,
+        "ND": 0.2790476215441682,
+        "NRMSE": 0.693494162620925,
+        "windows": 262,
+        "total_seconds": 144.20599095907528
       }
     },
     {
@@ -588,6 +621,17 @@
     },
     {
       "dataset": "exchange",
+      "model": "wavenet",
+      "test": {
+        "CRPS9": 0.009227603899710009,
+        "ND": 0.011988408380367611,
+        "NRMSE": 0.016732075712180473,
+        "windows": 40,
+        "total_seconds": 51.46792833402287
+      }
+    },
+    {
+      "dataset": "exchange",
       "model": "dlinear",
       "test": {
         "CRPS9": 0.013587323411180314,
@@ -686,6 +730,17 @@
     },
     {
       "dataset": "kddcup",
+      "model": "wavenet",
+      "test": {
+        "CRPS9": 0.41173863897788354,
+        "ND": 0.5119830313654636,
+        "NRMSE": 1.3833698662905594,
+        "windows": 270,
+        "total_seconds": 184.77068895893171
+      }
+    },
+    {
+      "dataset": "kddcup",
       "model": "dlinear",
       "test": {
         "CRPS9": 0.376545026234655,
@@ -768,6 +823,17 @@
     },
     {
       "dataset": "wiki",
+      "model": "patchtst",
+      "test": {
+        "CRPS9": 0.2290809414245346,
+        "ND": 0.26920475394107796,
+        "NRMSE": 2.0380800437839484,
+        "windows": 10000,
+        "total_seconds": 472.03223779203836
+      }
+    },
+    {
+      "dataset": "wiki",
       "model": "ets",
       "test": {
         "CRPS9": 0.544363160892743,
@@ -824,6 +890,17 @@
         "NRMSE": 0.2738305392030972,
         "windows": 414,
         "total_seconds": 2591.765617917059
+      }
+    },
+    {
+      "dataset": "m4",
+      "model": "wavenet",
+      "test": {
+        "CRPS9": 0.07993562576728533,
+        "ND": 0.09950583231090947,
+        "NRMSE": 0.6701694734312175,
+        "windows": 414,
+        "total_seconds": 131.268510416965
       }
     },
     {
@@ -911,6 +988,17 @@
         "NRMSE": 1.8683578547853563,
         "windows": 2590,
         "total_seconds": 114.5249625829747
+      }
+    },
+    {
+      "dataset": "electricity",
+      "model": "wavenet",
+      "test": {
+        "CRPS9": 0.06599727481740793,
+        "ND": 0.08267215784299474,
+        "NRMSE": 0.7258461771792518,
+        "windows": 2590,
+        "total_seconds": 189.26519387494773
       }
     },
     {
