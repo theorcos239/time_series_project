@@ -59,7 +59,7 @@ def job(dataset, method):
         run_baseline(config, method, folder)
 
 
-def run(workers, baselines_only=False, neural_only=False):
+def run(workers, baselines_only=False, neural_only=False, dataset=None):
     if not torch.backends.mps.is_available():
         raise RuntimeError("Запрошен Apple GPU, но MPS недоступен")
     jobs = plan()
@@ -69,8 +69,12 @@ def run(workers, baselines_only=False, neural_only=False):
             order = order[3:]
         jobs = sorted((j for j in jobs if j["method"] in order),
                       key=lambda j: (order.index(j["method"]), list(DATASETS).index(j["dataset"])))
+    if dataset is not None:
+        jobs = [j for j in jobs if j["dataset"] == dataset]
     RUNS.mkdir(parents=True, exist_ok=True)
     queue_name = "neural_queue" if neural_only else "queue"
+    if dataset is not None:
+        queue_name = f"{dataset}_{queue_name}"
     queue_path = RESULTS / f"{queue_name}.json"
     with FileLock(str(RUNS / f"{queue_name}.lock"), timeout=0):
         lock = threading.Lock()
@@ -145,7 +149,7 @@ if __name__ == "__main__":
     elif args.action == "run":
         if args.workers < 1:
             p.error("workers должен быть положительным")
-        run(args.workers, args.baselines_only, args.neural_only)
+        run(args.workers, args.baselines_only, args.neural_only, args.dataset)
     elif args.action == "job":
         if not args.dataset or not args.method:
             p.error("Для job нужны --dataset и --method")
